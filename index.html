@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Quiz Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Game Title -->
+        <h1 class="title">🎯 Maths Quiz Game</h1>
+        
+        <!-- High Score Display -->
+        <div class="high-score">
+            <p>🏆 High Score: <span id="highScore">0</span></p>
+        </div>
+
+        <!-- Difficulty Selection Screen -->
+        <div id="difficultyScreen" class="screen">
+            <h2>Choose Your Difficulty</h2>
+            <div class="difficulty-buttons">
+                <button class="btn btn-easy" onclick="startGame('easy')">
+                    <span class="level-name">Easy</span>
+                    <span class="level-desc">Numbers 1-10 | +, −</span>
+                </button>
+                <button class="btn btn-medium" onclick="startGame('medium')">
+                    <span class="level-name">Medium</span>
+                    <span class="level-desc">Numbers 1-50 | +, −, ×</span>
+                </button>
+                <button class="btn btn-hard" onclick="startGame('hard')">
+                    <span class="level-name">Hard</span>
+                    <span class="level-desc">Numbers 1-100 | +, −, ×, ÷</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen hidden">
+            <div class="game-info">
+                <div class="score-display">
+                    Score: <span id="score">0</span>
+                </div>
+                <div class="difficulty-display">
+                    Level: <span id="currentDifficulty"></span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 class="question" id="question">5 + 3 = ?</h2>
+            </div>
+
+            <div class="answer-container">
+                <input 
+                    type="number" 
+                    id="answerInput" 
+                    placeholder="Your answer" 
+                    autocomplete="off"
+                >
+                <button class="btn btn-submit" onclick="checkAnswer()">Submit</button>
+            </div>
+
+            <div id="feedback" class="feedback hidden"></div>
+
+            <button class="btn btn-restart" onclick="restartGame()">Restart Game</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
